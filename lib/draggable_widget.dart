@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class DraggableWidget extends StatefulWidget {
-  const DraggableWidget({super.key});
+  const DraggableWidget({super.key, required this.color});
+
+  final Color color;
 
   @override
   State<DraggableWidget> createState() => _DraggableWidgetState();
@@ -13,13 +15,13 @@ class _DraggableWidgetState extends State<DraggableWidget> {
   @override
   Widget build(BuildContext context) {
     return Draggable(
-      data: Colors.red,
+      data: widget.color,
       childWhenDragging: Container(
-        height: 100,
-        width: 100,
+        height: 80,
+        width: 80,
         decoration: BoxDecoration(
-          color: Colors.red.shade100,
-          borderRadius: BorderRadius.circular(50),
+          color: widget.color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(80),
         ),
       ),
       onDragCompleted: () {
@@ -27,21 +29,21 @@ class _DraggableWidgetState extends State<DraggableWidget> {
           isDragCompleted = true;
         });
       },
-      child: Container(
-        height: 100,
-        width: 100,
-        decoration: BoxDecoration(
-          color: isDragCompleted ? Colors.red.shade100 : Colors.red,
-          borderRadius: BorderRadius.circular(50),
-        ),
-      ),
       onDraggableCanceled: (velocity, offset) {},
       feedback: Container(
-        height: 100,
-        width: 100,
+        height: 80,
+        width: 80,
         decoration: BoxDecoration(
-          color: Colors.red.shade400,
-          borderRadius: BorderRadius.circular(50),
+          color: widget.color,
+          borderRadius: BorderRadius.circular(80),
+        ),
+      ),
+      child: Container(
+        height: 80,
+        width: 80,
+        decoration: BoxDecoration(
+          color: isDragCompleted ? widget.color.withOpacity(0.1) : widget.color,
+          borderRadius: BorderRadius.circular(80),
         ),
       ),
     );

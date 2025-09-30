@@ -1,3 +1,5 @@
+import 'package:challenge_2/drag_target_widget.dart';
+import 'package:challenge_2/draggable_widget.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -8,8 +10,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
-
+  List<Color> colors = [Colors.red, Colors.green, Colors.blue];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,10 +25,17 @@ class _HomePageState extends State<HomePage> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              
-              
-            ],
+            children: List.generate(
+              colors.length,
+              (index) => DraggableWidget(color: colors[index]),
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(
+              colors.length,
+              (index) => DragTargetWidget(color: colors[index]),
+            ),
           ),
         ],
       ),
