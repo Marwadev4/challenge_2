@@ -9,38 +9,39 @@ class DragTargetWidget extends StatefulWidget {
 }
 
 class _DragTargetWidgetState extends State<DragTargetWidget> {
-  Color? color;
+  Color? filledColor;
+  bool isTrue = false;
 
   @override
   void initState() {
-    color = widget.color;
+    filledColor = widget.color;
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return DragTarget(
-      onAcceptWithDetails: (details) {
-        if (color == widget.color) color = details.data as Color;
+      onAcceptWithDetails: (draggedColor) {
+        if (draggedColor.data == widget.color) {
+          setState(() {
+            filledColor = draggedColor.data as Color;
+            isTrue = true;
+          });
+        }
       },
-      hitTestBehavior: HitTestBehavior.deferToChild,
+      onWillAcceptWithDetails: (color) => true,
+      onLeave: (data) {},
       builder: (context, candidateData, rejectedData) => Container(
         height: 80,
         width: 80,
         decoration: BoxDecoration(
-          color: candidateData.isNotEmpty
-              ? rejectedData.isNotEmpty
-                    ? color
-                    : color
-              : color!.withOpacity(0.1),
+          color: isTrue ? filledColor : filledColor!.withOpacity(0.1),
           borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: color!, width: 2),
+          border: Border.all(color: filledColor!, width: 2),
         ),
-        child: candidateData.isNotEmpty
+        child: isTrue
             ? Icon(Icons.check, color: Colors.white)
-            : rejectedData.isEmpty
-            ? Icon(Icons.close, color: Colors.white)
-            : null,
+            : Icon(Icons.close, color: Colors.white),
       ),
     );
   }
