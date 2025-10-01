@@ -10,7 +10,7 @@ class DragTargetWidget extends StatefulWidget {
 
 class _DragTargetWidgetState extends State<DragTargetWidget> {
   Color? filledColor;
-  bool isTrue = false;
+  bool isColorTrue = false;
 
   @override
   void initState() {
@@ -25,7 +25,7 @@ class _DragTargetWidgetState extends State<DragTargetWidget> {
         if (draggedColor.data == widget.color) {
           setState(() {
             filledColor = draggedColor.data as Color;
-            isTrue = true;
+            isColorTrue = true;
           });
         }
       },
@@ -35,11 +35,11 @@ class _DragTargetWidgetState extends State<DragTargetWidget> {
         height: 80,
         width: 80,
         decoration: BoxDecoration(
-          color: isTrue ? filledColor : filledColor!.withOpacity(0.1),
+          color: isColorTrue ? filledColor : filledColor!.withOpacity(0.1),
           borderRadius: BorderRadius.circular(4),
           border: Border.all(color: filledColor!, width: 2),
         ),
-        child: isTrue
+        child: isColorTrue
             ? Icon(Icons.check, color: Colors.white)
             : Icon(Icons.close, color: Colors.white),
       ),
